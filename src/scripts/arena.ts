@@ -1,6 +1,7 @@
 import { getLessonData, LESSON_ORDER } from '@data/index';
 import type { Exercise, Lesson } from '@data/types';
 import { playTone, speakGerman } from './audio';
+import { triggerCompletionVibration } from './haptics';
 import { checkAndUnlockBadges, saveState, state, uiState } from './state';
 import type { TabName } from './state';
 
@@ -401,6 +402,7 @@ export class ArenaController {
 
   private renderVictory(lesson: Lesson): void {
     playTone('victory');
+    triggerCompletionVibration();
     const progressBar = document.getElementById('arena-progress-bar');
     if (progressBar) progressBar.style.width = '100%';
 
