@@ -22,6 +22,13 @@ import {
 } from './state';
 import type { SeriesFilter, TabName } from './state';
 
+const ICON_UNLOCK =
+  '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" /><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 0 1 7.4-2" /></svg>';
+const ICON_LOCK =
+  '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" /><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>';
+const ICON_SPEAKER =
+  '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7" /></svg>';
+
 function animateXpGain(amount: number): void {
   const anchor = document.getElementById('xp-popup-anchor');
   if (!anchor) return;
@@ -106,11 +113,11 @@ function renderSidebar(): void {
     if (state.freeMode) {
       modeBtn.className =
         'px-2 py-1 font-semibold border border-stone-300 bg-white text-de-black hover:bg-stone-100 transition flex items-center gap-1.5 cursor-pointer';
-      modeBtn.innerHTML = '<span aria-hidden="true">◇</span><span>Accès libre</span>';
+      modeBtn.innerHTML = `${ICON_UNLOCK}<span>Accès libre</span>`;
     } else {
       modeBtn.className =
         'px-2 py-1 font-semibold border border-de-gold bg-de-gold-light text-de-black transition flex items-center gap-1.5 cursor-pointer';
-      modeBtn.innerHTML = '<span aria-hidden="true">◈</span><span>Parcours guidé</span>';
+      modeBtn.innerHTML = `${ICON_LOCK}<span>Parcours guidé</span>`;
     }
   }
 
@@ -136,7 +143,7 @@ function renderSidebar(): void {
       currentSeriesHeader = series;
       const header = document.createElement('div');
       header.className =
-        'px-2.5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-stone-400 border-b border-stone-100 mb-1';
+        'px-2.5 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-stone-500 border-b border-stone-100 mb-1';
       header.textContent = SERIES_SIDEBAR_NAMES[series];
       list.appendChild(header);
     }
@@ -174,7 +181,7 @@ function renderSidebar(): void {
         : 'bg-stone-100 border border-stone-200 text-stone-700';
 
     const statusHtml = !unlocked
-      ? '<span class="text-stone-400" title="Verrouillée">⊗</span>'
+      ? `<span class="text-stone-500" title="Verrouillée">${ICON_LOCK}</span>`
       : stars > 0
         ? `<span class="text-de-gold">${'★'.repeat(stars)}</span>`
         : isAuthentic
@@ -183,17 +190,17 @@ function renderSidebar(): void {
 
     item.innerHTML = `
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="px-2 py-0.5 text-[11px] font-bold shrink-0 tabular-nums ${badgeColor}">${id}</span>
+        <span class="px-2 py-0.5 text-xs font-bold shrink-0 tabular-nums ${badgeColor}">${id}</span>
         <div class="truncate">
           <div class="text-xs font-semibold truncate"></div>
-          <div class="text-[11px] truncate ${isActive ? 'text-stone-300' : 'text-stone-500'}"></div>
+          <div class="text-xs truncate ${isActive ? 'text-stone-300' : 'text-stone-600'}"></div>
         </div>
       </div>
       <div class="shrink-0 flex items-center gap-1 text-xs">${statusHtml}</div>
     `;
 
     const titleDeEl = item.querySelector('.text-xs.font-semibold');
-    const titleFrEl = item.querySelector('.text-\\[11px\\].truncate');
+    const titleFrEl = item.querySelector('.text-xs.truncate:not(.font-semibold)');
     if (titleDeEl) titleDeEl.textContent = meta.de;
     if (titleFrEl) titleFrEl.textContent = meta.fr;
 
@@ -232,9 +239,10 @@ function renderLessonText(lesson: Lesson): void {
     const speakBtn = document.createElement('button');
     speakBtn.type = 'button';
     speakBtn.className =
-      'px-2.5 py-1.5 bg-white border border-stone-300 hover:border-de-black hover:bg-de-black hover:text-de-cream text-de-black text-sm shrink-0 transition cursor-pointer';
+      'p-2 bg-white border border-stone-300 hover:border-de-black hover:bg-de-black hover:text-de-cream text-de-black shrink-0 transition cursor-pointer';
     speakBtn.title = 'Écouter en allemand';
-    speakBtn.textContent = '♪';
+    speakBtn.setAttribute('aria-label', 'Écouter en allemand');
+    speakBtn.innerHTML = ICON_SPEAKER;
     speakBtn.addEventListener('click', () => speakGerman(p.de));
 
     topRow.append(textCol, speakBtn);
@@ -281,14 +289,15 @@ function renderVocabAndGrammar(lesson: Lesson): void {
 
       const info = document.createElement('span');
       info.className =
-        'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-stone-200 bg-de-cream text-stone-600';
+        'text-xs font-semibold uppercase tracking-wider px-2 py-0.5 border border-stone-200 bg-de-cream text-stone-700';
       info.textContent = v.info;
 
       const speakBtn = document.createElement('button');
       speakBtn.type = 'button';
-      speakBtn.className = 'px-2 py-1 border border-stone-200 hover:border-de-black text-xs transition cursor-pointer';
+      speakBtn.className = 'p-1.5 border border-stone-200 hover:border-de-black text-xs transition cursor-pointer';
       speakBtn.title = 'Prononcer';
-      speakBtn.textContent = '♪';
+      speakBtn.setAttribute('aria-label', 'Prononcer');
+      speakBtn.innerHTML = ICON_SPEAKER;
       speakBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         speakGerman(v.de.split('(')[0].trim());
@@ -310,7 +319,7 @@ function renderVocabAndGrammar(lesson: Lesson): void {
       body.append(deEl, frEl);
 
       const hint = document.createElement('span');
-      hint.className = 'text-[10px] text-stone-400 mt-2 uppercase tracking-wider';
+      hint.className = 'text-xs text-stone-500 mt-2 uppercase tracking-wider';
       hint.textContent = 'Cliquer pour retourner';
 
       card.addEventListener('click', () => {
@@ -331,7 +340,7 @@ function renderVocabAndGrammar(lesson: Lesson): void {
     grammarContainer.innerHTML = lesson.grammar
       .map(
         (g) => `
-        <div class="p-4 bg-de-cream/70 border border-stone-200 border-l-2 border-l-de-red">
+        <div class="p-4 bg-de-cream/70 border border-stone-200">
           <h4 class="font-bold text-de-black mb-1.5 flex items-center gap-2">
             <span class="w-1.5 h-1.5 bg-de-red inline-block"></span>
             <span>${g.title}</span>

@@ -7,8 +7,8 @@
     <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200">
       <div>
         <h3 class="font-bold text-base text-de-black">Cartes Mémoire (Vocabulaire clé)</h3>
-        <p class="text-xs text-stone-500">
-          Cliquez sur une carte pour révéler la traduction, ou sur ♪ pour l'écouter.
+        <p class="text-xs text-stone-600">
+          Cliquez sur une carte pour révéler la traduction, ou sur le bouton audio pour l'écouter.
         </p>
       </div>
       <span id="vocab-count-badge" class="text-xs font-semibold px-2.5 py-1 border border-stone-200 bg-de-cream text-stone-700 tabular-nums">
@@ -41,7 +41,11 @@
       type="button"
       class="px-5 py-3 bg-de-red hover:bg-de-red-dark text-white text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
     >
-      <span aria-hidden="true">❖</span>
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" />
+      </svg>
       <span>Entrer dans l'Arène d'Exercices</span>
     </button>
   </div>

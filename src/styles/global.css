@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Newsreader', serif;
+  --font-sans: 'Helvetica Neue', Helvetica, 'Arimo', Arial, sans-serif;
+  --font-serif: 'Helvetica Neue', Helvetica, 'Arimo', Arial, sans-serif;
 
   /* Palette éditoriale sobre (encre, papier, carmin sourd, laiton patiné) */
   --color-de-black: #18181B;
@@ -41,6 +41,105 @@
 
 .animate-xp {
   animation: floatUp 0.9s ease-out forwards;
+}
+
+/* Surfaces navigateur harmonisées avec la palette éditoriale */
+:focus-visible {
+  outline: 2px solid var(--color-de-red);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  caret-color: var(--color-de-red);
+}
+
+a,
+button {
+  text-underline-offset: 3px;
+}
+
+body {
+  font-feature-settings: "kern" 1, "liga" 1;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+/* Arrière-plan desktop : drapeau allemand en léger dégradé flottant */
+@keyframes flagFloat {
+  0%, 100% {
+    transform: translate3d(-2%, -1%, 0) scaleX(1.06) skewY(-1.2deg);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scaleX(1.09) skewY(1.2deg);
+  }
+}
+
+@keyframes flagSheen {
+  0% {
+    transform: translate3d(-18%, 0, 0) skewX(-12deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(18%, 0, 0) skewX(-12deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-18%, 0, 0) skewX(-12deg);
+    opacity: 0.25;
+  }
+}
+
+.de-flag-bg {
+  mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
+}
+
+.de-flag-wave {
+  position: absolute;
+  inset: -12% -8%;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 27, 0.14) 0%,
+    rgba(24, 24, 27, 0.12) 28%,
+    rgba(140, 29, 24, 0.14) 36%,
+    rgba(140, 29, 24, 0.13) 61%,
+    rgba(166, 132, 45, 0.18) 69%,
+    rgba(166, 132, 45, 0.10) 92%,
+    rgba(247, 246, 242, 0) 100%
+  );
+  will-change: transform;
+  animation: flagFloat 11s ease-in-out infinite;
+}
+
+.de-flag-sheen {
+  position: absolute;
+  inset: -10% -25%;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 45%,
+    rgba(24, 24, 27, 0.05) 55%,
+    transparent 80%
+  );
+  will-change: transform, opacity;
+  animation: flagSheen 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .de-flag-wave,
+  .de-flag-sheen {
+    animation: none;
+  }
 }
 
 /* Barre de défilement sobre et angulaire */

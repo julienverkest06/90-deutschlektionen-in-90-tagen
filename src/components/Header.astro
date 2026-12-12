@@ -1,7 +1,7 @@
 ---
 ---
 
-<header class="sticky top-1 z-40 bg-white/95 backdrop-blur border-b border-stone-300">
+<header class="sticky top-1 z-40 bg-white border-b border-stone-300">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
     <!-- Gauche : Bouton menu mobile + Titre éditorial -->
     <div class="flex items-center gap-3">
@@ -28,7 +28,7 @@
           <h1 class="font-serif font-bold text-base sm:text-lg leading-tight tracking-tight text-de-black">
             L'allemand en 90 leçons
           </h1>
-          <p class="text-[11px] text-stone-500 font-medium tracking-wide">Méthode 90 · Alphonse Jenny</p>
+          <p class="text-xs text-stone-600 font-medium tracking-wide">Méthode 90 · Alphonse Jenny</p>
         </div>
       </button>
     </div>
@@ -42,7 +42,7 @@
             <span id="player-rank" class="text-xs font-bold text-de-black truncate max-w-[110px] sm:max-w-none">
               Débutant à Cologne
             </span>
-            <span id="player-xp-text" class="text-[11px] font-semibold text-de-red">0 XP</span>
+            <span id="player-xp-text" class="text-xs font-semibold text-de-red tabular-nums">0 XP</span>
           </div>
           <div class="w-24 sm:w-36 h-1.5 bg-stone-200 overflow-hidden mt-1">
             <div
@@ -57,13 +57,18 @@
 
       <!-- Série (Streak) -->
       <div class="flex items-center gap-1.5 bg-de-cream border border-stone-300 px-2.5 py-1.5" title="Série quotidienne">
-        <span class="text-sm leading-none text-de-gold" aria-hidden="true">✶</span>
+        <svg class="w-4 h-4 text-de-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3.5-3-6-6-8.5Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19a4 4 0 0 1-4-4c0-1.6.7-3 1.7-4" />
+        </svg>
         <span id="player-streak" class="text-xs sm:text-sm font-bold text-de-black tabular-nums">1</span>
       </div>
 
       <!-- Vies / Énergie -->
       <div class="hidden md:flex items-center gap-1.5 bg-de-cream border border-stone-300 px-2.5 py-1.5" title="Cœurs d'énergie">
-        <span class="text-sm leading-none text-de-red" aria-hidden="true">❦</span>
+        <svg class="w-4 h-4 text-de-red shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5 4.8 13.6a4.8 4.8 0 0 1 6.8-6.8L12 7.2l.4-.4a4.8 4.8 0 1 1 6.8 6.8L12 20.5Z" />
+        </svg>
         <span id="player-hearts" class="text-xs sm:text-sm font-bold text-de-black tabular-nums">5</span>
       </div>
 
@@ -73,9 +78,11 @@
         type="button"
         class="flex items-center gap-2 bg-de-black hover:bg-stone-800 text-de-cream border border-de-black px-3 py-2 text-xs font-semibold tracking-wide transition cursor-pointer"
       >
-        <span class="text-de-gold leading-none" aria-hidden="true">♛</span>
+        <svg class="w-4 h-4 text-de-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1" />
+        </svg>
         <span class="hidden sm:inline">Trophées</span>
-        <span id="badges-count" class="bg-de-cream text-de-black text-[10px] font-extrabold px-1.5 py-0.5 tabular-nums">0</span>
+        <span id="badges-count" class="bg-de-cream text-de-black text-xs font-extrabold px-1.5 py-0.5 tabular-nums">0</span>
       </button>
     </div>
   </div>
