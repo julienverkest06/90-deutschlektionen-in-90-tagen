@@ -11,16 +11,16 @@ import { LESSON_ORDER } from '@data/syllabus';
 <!-- Barre latérale de navigation (Les 90 leçons + 7 bis) -->
 <aside
   id="sidebar"
-  class="fixed lg:sticky top-[4.25rem] left-0 z-30 w-80 h-[calc(100vh-4.25rem)] bg-white border-r border-stone-300 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out"
+  class="fixed lg:sticky top-[4.25rem] left-0 z-30 w-80 h-[calc(100vh-4.25rem)] bg-white/95 lg:bg-white/65 lg:backdrop-blur-md border-r border-stone-300/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out"
 >
   <!-- Recherche & Mode Exploration -->
-  <div class="p-3.5 border-b border-stone-200 space-y-2.5 bg-de-cream/70">
+  <div class="p-3.5 border-b border-stone-200/80 space-y-2.5 bg-de-cream/60">
     <div class="relative">
       <input
         type="text"
         id="lesson-search"
         placeholder="Rechercher leçon, thème (ex: datif)..."
-        class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-stone-300 focus:border-de-black transition placeholder:text-stone-500"
+        class="w-full pl-9 pr-3 py-2 text-xs bg-white/90 border border-stone-300 rounded-xl focus:border-de-black transition placeholder:text-stone-500"
       />
       <svg class="w-4 h-4 text-stone-500 absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
@@ -33,34 +33,36 @@ import { LESSON_ORDER } from '@data/syllabus';
       <button
         id="unlock-mode-btn"
         type="button"
-        class="px-2 py-1 font-semibold border transition flex items-center gap-1.5 cursor-pointer"
+        class="px-2.5 py-1 rounded-lg font-semibold border transition flex items-center gap-1.5 cursor-pointer"
       ></button>
     </div>
   </div>
 
   <!-- Filtres par Série -->
-  <div class="grid grid-cols-4 border-b border-stone-200 bg-white text-xs font-semibold divide-x divide-stone-200">
-    <button id="filter-all" data-series-filter="all" type="button" class="py-2 bg-de-black text-white transition cursor-pointer">
-      Toutes
-    </button>
-    <button id="filter-1" data-series-filter="1" type="button" class="py-2 text-stone-600 hover:bg-stone-100 transition cursor-pointer">
-      Série 1
-    </button>
-    <button id="filter-2" data-series-filter="2" type="button" class="py-2 text-stone-600 hover:bg-stone-100 transition cursor-pointer">
-      Série 2
-    </button>
-    <button id="filter-3" data-series-filter="3" type="button" class="py-2 text-stone-600 hover:bg-stone-100 transition cursor-pointer">
-      Série 3
-    </button>
+  <div class="p-2 border-b border-stone-200/80 bg-white/50">
+    <div class="grid grid-cols-4 gap-1 text-xs font-semibold">
+      <button id="filter-all" data-series-filter="all" type="button" class="py-1.5 rounded-lg bg-de-black text-white transition cursor-pointer">
+        Toutes
+      </button>
+      <button id="filter-1" data-series-filter="1" type="button" class="py-1.5 rounded-lg text-stone-600 hover:bg-stone-200/60 transition cursor-pointer">
+        Série 1
+      </button>
+      <button id="filter-2" data-series-filter="2" type="button" class="py-1.5 rounded-lg text-stone-600 hover:bg-stone-200/60 transition cursor-pointer">
+        Série 2
+      </button>
+      <button id="filter-3" data-series-filter="3" type="button" class="py-1.5 rounded-lg text-stone-600 hover:bg-stone-200/60 transition cursor-pointer">
+        Série 3
+      </button>
+    </div>
   </div>
 
   <!-- Liste scrollable des leçons -->
-  <div id="lessons-list" class="flex-1 overflow-y-auto p-2 space-y-0.5"></div>
+  <div id="lessons-list" class="flex-1 overflow-y-auto p-2.5 space-y-1"></div>
 
   <!-- Pied de barre latérale -->
-  <div class="p-3 border-t border-stone-200 bg-de-cream flex items-center justify-between text-xs text-stone-600">
+  <div class="p-3 border-t border-stone-200/80 bg-de-cream/70 flex items-center justify-between text-xs text-stone-600">
     <span>Édition Le Livre de Poche</span>
-    <button id="reset-progress-btn" type="button" class="text-de-red hover:underline font-medium cursor-pointer">
+    <button id="reset-progress-btn" type="button" class="px-2 py-1 rounded-lg text-de-red hover:bg-de-red/10 font-medium transition cursor-pointer">
       Réinitialiser
     </button>
   </div>

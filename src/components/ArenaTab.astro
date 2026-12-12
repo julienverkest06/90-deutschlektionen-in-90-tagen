@@ -2,30 +2,30 @@
 ---
 
 <section id="tab-content-arena" class="hidden animate-pop">
-  <div id="arena-container" class="bg-white border border-stone-300 p-5 sm:p-8 relative overflow-hidden">
+  <div id="arena-container" class="bg-white border border-stone-300 rounded-2xl p-5 sm:p-8 relative overflow-hidden">
     <!-- Barre de statut de la session de jeu -->
     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-stone-200">
       <div class="flex items-center gap-3 flex-1 min-w-[200px]">
         <span id="arena-q-counter" class="text-xs font-bold uppercase tracking-wider text-de-black whitespace-nowrap tabular-nums">
           Question 1 / 5
         </span>
-        <div class="flex-1 h-1.5 bg-stone-200 overflow-hidden">
+        <div class="flex-1 h-1.5 rounded-full bg-stone-200 overflow-hidden">
           <div
             id="arena-progress-bar"
-            class="h-full bg-de-red transition-all duration-300"
+            class="h-full rounded-full bg-de-red transition-all duration-300"
             style="width: 20%"
           ></div>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <div id="arena-combo-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 border border-de-gold bg-de-gold-light text-de-black text-xs font-bold">
+        <div id="arena-combo-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-de-gold bg-de-gold-light text-de-black text-xs font-bold">
           <svg class="w-3.5 h-3.5 text-de-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z" />
           </svg>
           <span>Combo ×2</span>
         </div>
-        <span id="arena-session-xp" class="px-2.5 py-1 bg-de-cream border border-stone-200 text-de-black text-xs font-bold tabular-nums">
+        <span id="arena-session-xp" class="px-3 py-1 rounded-full bg-de-cream border border-stone-200 text-de-black text-xs font-bold tabular-nums">
           +0 XP
         </span>
       </div>

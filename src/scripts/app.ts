@@ -2,7 +2,6 @@ import {
   BADGES_CATALOG,
   getLessonData,
   getLessonSeries,
-  isAuthenticLesson,
   LESSON_ORDER,
   RANKS,
   SERIES_LABELS,
@@ -34,7 +33,7 @@ function animateXpGain(amount: number): void {
   if (!anchor) return;
   const el = document.createElement('div');
   el.className =
-    'animate-xp text-xs font-bold text-de-cream bg-de-black border border-de-gold px-2 py-0.5 whitespace-nowrap';
+    'animate-xp text-xs font-bold text-de-cream bg-de-black border border-de-gold px-2.5 py-0.5 rounded-full whitespace-nowrap';
   el.textContent = `+${amount} XP`;
   anchor.appendChild(el);
   window.setTimeout(() => el.remove(), 900);
@@ -87,9 +86,9 @@ function setSeriesFilter(series: SeriesFilter): void {
     const btn = document.getElementById(`filter-${key}`);
     if (!btn) return;
     if (key === series) {
-      btn.className = 'py-2 bg-de-black text-white transition cursor-pointer';
+      btn.className = 'py-1.5 rounded-lg bg-de-black text-white transition cursor-pointer';
     } else {
-      btn.className = 'py-2 text-stone-600 hover:bg-stone-100 transition cursor-pointer';
+      btn.className = 'py-1.5 rounded-lg text-stone-600 hover:bg-stone-200/60 transition cursor-pointer';
     }
   });
   renderSidebar();
@@ -112,11 +111,11 @@ function renderSidebar(): void {
   if (modeBtn) {
     if (state.freeMode) {
       modeBtn.className =
-        'px-2 py-1 font-semibold border border-stone-300 bg-white text-de-black hover:bg-stone-100 transition flex items-center gap-1.5 cursor-pointer';
+        'px-2.5 py-1 rounded-lg font-semibold border border-stone-300 bg-white/90 text-de-black hover:bg-stone-100 transition flex items-center gap-1.5 cursor-pointer';
       modeBtn.innerHTML = `${ICON_UNLOCK}<span>Accès libre</span>`;
     } else {
       modeBtn.className =
-        'px-2 py-1 font-semibold border border-de-gold bg-de-gold-light text-de-black transition flex items-center gap-1.5 cursor-pointer';
+        'px-2.5 py-1 rounded-lg font-semibold border border-de-gold bg-de-gold-light text-de-black transition flex items-center gap-1.5 cursor-pointer';
       modeBtn.innerHTML = `${ICON_LOCK}<span>Parcours guidé</span>`;
     }
   }
@@ -143,7 +142,7 @@ function renderSidebar(): void {
       currentSeriesHeader = series;
       const header = document.createElement('div');
       header.className =
-        'px-2.5 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-stone-500 border-b border-stone-100 mb-1';
+        'px-3 pt-3 pb-1.5 text-xs font-bold uppercase tracking-wider text-stone-500 border-b border-stone-200/70 mb-1';
       header.textContent = SERIES_SIDEBAR_NAMES[series];
       list.appendChild(header);
     }
@@ -151,7 +150,6 @@ function renderSidebar(): void {
     const unlocked = isLessonUnlocked(id);
     const stars = state.completedLessons[id] || 0;
     const isActive = state.currentLessonId === id;
-    const isAuthentic = isAuthenticLesson(id);
 
     const item = document.createElement('button');
     item.type = 'button';
@@ -162,13 +160,13 @@ function renderSidebar(): void {
     });
 
     let baseClasses =
-      'w-full text-left px-3 py-2.5 transition flex items-center justify-between gap-2 border-l-2 ';
+      'w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 ';
     if (isActive) {
-      baseClasses += 'bg-de-black text-de-cream border-l-de-red';
+      baseClasses += 'bg-de-black text-de-cream border border-de-black shadow-sm transition';
     } else if (!unlocked) {
-      baseClasses += 'bg-stone-50/70 text-stone-400 border-l-transparent cursor-not-allowed';
+      baseClasses += 'bg-stone-50/60 text-stone-400 border border-transparent cursor-not-allowed';
     } else {
-      baseClasses += 'bg-white hover:bg-de-cream text-de-black border-l-transparent hover:border-l-stone-400 cursor-pointer';
+      baseClasses += 'lesson-item-glass text-de-black cursor-pointer';
     }
     item.className = baseClasses;
 
@@ -178,19 +176,17 @@ function renderSidebar(): void {
         : 'bg-de-gold-light border border-de-gold/40 text-de-black'
       : isActive
         ? 'bg-de-red text-white'
-        : 'bg-stone-100 border border-stone-200 text-stone-700';
+        : 'bg-stone-100/90 border border-stone-200 text-stone-700';
 
     const statusHtml = !unlocked
       ? `<span class="text-stone-500" title="Verrouillée">${ICON_LOCK}</span>`
       : stars > 0
         ? `<span class="text-de-gold">${'★'.repeat(stars)}</span>`
-        : isAuthentic
-          ? '<span class="w-1.5 h-1.5 bg-de-red inline-block" title="Leçon intégrale"></span>'
-          : '';
+        : '';
 
     item.innerHTML = `
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="px-2 py-0.5 text-xs font-bold shrink-0 tabular-nums ${badgeColor}">${id}</span>
+        <span class="px-2 py-0.5 rounded-md text-xs font-bold shrink-0 tabular-nums ${badgeColor}">${id}</span>
         <div class="truncate">
           <div class="text-xs font-semibold truncate"></div>
           <div class="text-xs truncate ${isActive ? 'text-stone-300' : 'text-stone-600'}"></div>
@@ -216,7 +212,7 @@ function renderLessonText(lesson: Lesson): void {
   lesson.paragraphs.forEach((p, idx) => {
     const card = document.createElement('div');
     card.className =
-      'p-4 bg-de-cream/70 hover:bg-de-gold-light/60 border border-stone-200 hover:border-stone-400 transition group';
+      'p-4 rounded-xl bg-de-cream/70 hover:bg-de-gold-light/60 border border-stone-200 hover:border-stone-400 transition group';
 
     const topRow = document.createElement('div');
     topRow.className = 'flex items-start justify-between gap-3';
@@ -226,7 +222,7 @@ function renderLessonText(lesson: Lesson): void {
 
     const numBadge = document.createElement('span');
     numBadge.className =
-      'w-6 h-6 bg-de-black text-de-cream text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums';
+      'w-6 h-6 rounded-lg bg-de-black text-de-cream text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums';
     numBadge.textContent = String(idx + 1);
 
     const deText = document.createElement('p');
@@ -239,7 +235,7 @@ function renderLessonText(lesson: Lesson): void {
     const speakBtn = document.createElement('button');
     speakBtn.type = 'button';
     speakBtn.className =
-      'p-2 bg-white border border-stone-300 hover:border-de-black hover:bg-de-black hover:text-de-cream text-de-black shrink-0 transition cursor-pointer';
+      'p-2 rounded-lg bg-white border border-stone-300 hover:border-de-black hover:bg-de-black hover:text-de-cream text-de-black shrink-0 transition cursor-pointer';
     speakBtn.title = 'Écouter en allemand';
     speakBtn.setAttribute('aria-label', 'Écouter en allemand');
     speakBtn.innerHTML = ICON_SPEAKER;
@@ -281,7 +277,7 @@ function renderVocabAndGrammar(lesson: Lesson): void {
     grid.innerHTML = '';
     lesson.vocab.forEach((v) => {
       const card = document.createElement('div');
-      card.className = 'flashcard cursor-pointer min-h-[132px] select-none';
+      card.className = 'flashcard rounded-xl cursor-pointer min-h-[132px] select-none';
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.setAttribute('aria-pressed', 'false');
@@ -294,8 +290,8 @@ function renderVocabAndGrammar(lesson: Lesson): void {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = dark
-          ? 'p-1.5 border border-stone-700 bg-stone-800 hover:border-de-gold text-de-cream text-xs transition cursor-pointer'
-          : 'p-1.5 border border-stone-200 hover:border-de-black text-de-black text-xs transition cursor-pointer';
+          ? 'p-1.5 rounded-lg border border-stone-700 bg-stone-800 hover:border-de-gold text-de-cream text-xs transition cursor-pointer'
+          : 'p-1.5 rounded-lg border border-stone-200 hover:border-de-black text-de-black text-xs transition cursor-pointer';
         btn.title = 'Prononcer';
         btn.setAttribute('aria-label', `Prononcer ${v.de}`);
         btn.innerHTML = ICON_SPEAKER;
@@ -309,14 +305,14 @@ function renderVocabAndGrammar(lesson: Lesson): void {
       // Face avant (Allemand)
       const front = document.createElement('div');
       front.className =
-        'flashcard-face flashcard-front p-4 border border-stone-300 bg-white hover:border-de-black transition-colors flex flex-col justify-between';
+        'flashcard-face flashcard-front p-4 rounded-xl border border-stone-300 bg-white hover:border-de-black transition-colors flex flex-col justify-between';
 
       const frontHeader = document.createElement('div');
       frontHeader.className = 'flex items-center justify-between gap-2';
 
       const frontInfo = document.createElement('span');
       frontInfo.className =
-        'text-xs font-semibold uppercase tracking-wider px-2 py-0.5 border border-stone-200 bg-de-cream text-stone-700';
+        'text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-stone-200 bg-de-cream text-stone-700';
       frontInfo.textContent = v.info;
 
       frontHeader.append(frontInfo, makeSpeakBtn(false));
@@ -334,14 +330,14 @@ function renderVocabAndGrammar(lesson: Lesson): void {
       // Face arrière (Traduction française, contraste élevé sur fond encre)
       const back = document.createElement('div');
       back.className =
-        'flashcard-face flashcard-back p-4 border border-de-black bg-de-black text-de-cream flex flex-col justify-between';
+        'flashcard-face flashcard-back p-4 rounded-xl border border-de-black bg-de-black text-de-cream flex flex-col justify-between';
 
       const backHeader = document.createElement('div');
       backHeader.className = 'flex items-center justify-between gap-2';
 
       const backInfo = document.createElement('span');
       backInfo.className =
-        'text-xs font-semibold uppercase tracking-wider px-2 py-0.5 border border-stone-700 bg-stone-800 text-stone-200';
+        'text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-stone-700 bg-stone-800 text-stone-200';
       backInfo.textContent = v.info;
 
       backHeader.append(backInfo, makeSpeakBtn(true));
@@ -389,9 +385,9 @@ function renderVocabAndGrammar(lesson: Lesson): void {
     grammarContainer.innerHTML = lesson.grammar
       .map(
         (g) => `
-        <div class="p-4 bg-de-cream/70 border border-stone-200">
+        <div class="p-4 rounded-xl bg-de-cream/70 border border-stone-200">
           <h4 class="font-bold text-de-black mb-1.5 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 bg-de-red inline-block"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-de-red inline-block"></span>
             <span>${g.title}</span>
           </h4>
           <p class="text-stone-700 leading-relaxed">${g.body}</p>
@@ -410,11 +406,11 @@ function switchTab(tabName: TabName): void {
     if (!btn || !content) return;
     if (t === tabName) {
       btn.className =
-        'py-3 px-3 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-de-black border-b-2 border-b-de-red cursor-pointer';
+        'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-de-black shadow-xs ring-1 ring-stone-200/80 cursor-pointer';
       content.classList.remove('hidden');
     } else {
       btn.className =
-        'py-3 px-3 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:text-de-black hover:bg-stone-50 border-b-2 border-b-transparent cursor-pointer';
+        'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-600 hover:text-de-black hover:bg-white/60 cursor-pointer';
       content.classList.add('hidden');
     }
   });
@@ -505,12 +501,12 @@ function openBadgesModal(): void {
     grid.innerHTML = BADGES_CATALOG.map((b) => {
       const unlocked = state.unlockedBadges.includes(b.id);
       return `
-        <div class="p-3.5 border ${unlocked ? 'border-de-gold bg-de-gold-light' : 'border-stone-200 bg-stone-50 opacity-55'} flex items-start gap-3">
+        <div class="p-3.5 rounded-xl border ${unlocked ? 'border-de-gold bg-de-gold-light' : 'border-stone-200 bg-stone-50 opacity-55'} flex items-start gap-3">
           <div class="text-2xl leading-none ${unlocked ? 'text-de-black' : 'text-stone-400'}">${b.icon}</div>
           <div>
             <div class="text-xs font-bold text-de-black">${b.title}</div>
             <p class="text-[11px] text-stone-600 mt-0.5">${b.desc}</p>
-            <span class="inline-block mt-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border ${unlocked ? 'border-de-black bg-de-black text-de-cream' : 'border-stone-300 bg-white text-stone-500'}">
+            <span class="inline-block mt-2 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${unlocked ? 'border-de-black bg-de-black text-de-cream' : 'border-stone-300 bg-white text-stone-500'}">
               ${unlocked ? 'Débloqué' : 'Verrouillé'}
             </span>
           </div>
@@ -550,14 +546,14 @@ function confirmResetProgress(): void {
     const cancelBtn = document.createElement('button');
     cancelBtn.type = 'button';
     cancelBtn.className =
-      'px-4 py-2 border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100 cursor-pointer';
+      'px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100 transition cursor-pointer';
     cancelBtn.textContent = 'Annuler';
     cancelBtn.addEventListener('click', closeCustomDialog);
 
     const confirmBtn = document.createElement('button');
     confirmBtn.type = 'button';
     confirmBtn.className =
-      'px-4 py-2 bg-de-red text-white text-xs font-bold hover:bg-de-red-dark cursor-pointer';
+      'px-4 py-2 rounded-xl bg-de-red text-white text-xs font-bold hover:bg-de-red-dark transition cursor-pointer';
     confirmBtn.textContent = 'Tout effacer';
     confirmBtn.addEventListener('click', () => {
       resetState();
