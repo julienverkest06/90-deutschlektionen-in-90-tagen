@@ -281,56 +281,105 @@ function renderVocabAndGrammar(lesson: Lesson): void {
     grid.innerHTML = '';
     lesson.vocab.forEach((v) => {
       const card = document.createElement('div');
-      card.className =
-        'cursor-pointer p-4 border border-stone-300 bg-white hover:border-de-black transition flex flex-col justify-between min-h-[108px] select-none';
+      card.className = 'flashcard cursor-pointer min-h-[132px] select-none';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-pressed', 'false');
+      card.setAttribute('aria-label', `${v.de} — cliquer pour retourner la carte`);
 
-      const header = document.createElement('div');
-      header.className = 'flex items-center justify-between gap-2';
+      const inner = document.createElement('div');
+      inner.className = 'flashcard-inner';
 
-      const info = document.createElement('span');
-      info.className =
+      const makeSpeakBtn = (dark: boolean): HTMLButtonElement => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = dark
+          ? 'p-1.5 border border-stone-700 bg-stone-800 hover:border-de-gold text-de-cream text-xs transition cursor-pointer'
+          : 'p-1.5 border border-stone-200 hover:border-de-black text-de-black text-xs transition cursor-pointer';
+        btn.title = 'Prononcer';
+        btn.setAttribute('aria-label', `Prononcer ${v.de}`);
+        btn.innerHTML = ICON_SPEAKER;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakGerman(v.de.split('(')[0].trim());
+        });
+        return btn;
+      };
+
+      // Face avant (Allemand)
+      const front = document.createElement('div');
+      front.className =
+        'flashcard-face flashcard-front p-4 border border-stone-300 bg-white hover:border-de-black transition-colors flex flex-col justify-between';
+
+      const frontHeader = document.createElement('div');
+      frontHeader.className = 'flex items-center justify-between gap-2';
+
+      const frontInfo = document.createElement('span');
+      frontInfo.className =
         'text-xs font-semibold uppercase tracking-wider px-2 py-0.5 border border-stone-200 bg-de-cream text-stone-700';
-      info.textContent = v.info;
+      frontInfo.textContent = v.info;
 
-      const speakBtn = document.createElement('button');
-      speakBtn.type = 'button';
-      speakBtn.className = 'p-1.5 border border-stone-200 hover:border-de-black text-xs transition cursor-pointer';
-      speakBtn.title = 'Prononcer';
-      speakBtn.setAttribute('aria-label', 'Prononcer');
-      speakBtn.innerHTML = ICON_SPEAKER;
-      speakBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        speakGerman(v.de.split('(')[0].trim());
-      });
-
-      header.append(info, speakBtn);
-
-      const body = document.createElement('div');
-      body.className = 'mt-2';
+      frontHeader.append(frontInfo, makeSpeakBtn(false));
 
       const deEl = document.createElement('p');
-      deEl.className = 'v-de font-serif font-bold text-base';
+      deEl.className = 'v-de font-serif font-bold text-base text-de-black mt-3';
       deEl.textContent = v.de;
 
+      const frontHint = document.createElement('span');
+      frontHint.className = 'text-xs text-stone-500 mt-3 uppercase tracking-wider';
+      frontHint.textContent = 'Cliquer pour retourner';
+
+      front.append(frontHeader, deEl, frontHint);
+
+      // Face arrière (Traduction française, contraste élevé sur fond encre)
+      const back = document.createElement('div');
+      back.className =
+        'flashcard-face flashcard-back p-4 border border-de-black bg-de-black text-de-cream flex flex-col justify-between';
+
+      const backHeader = document.createElement('div');
+      backHeader.className = 'flex items-center justify-between gap-2';
+
+      const backInfo = document.createElement('span');
+      backInfo.className =
+        'text-xs font-semibold uppercase tracking-wider px-2 py-0.5 border border-stone-700 bg-stone-800 text-stone-200';
+      backInfo.textContent = v.info;
+
+      backHeader.append(backInfo, makeSpeakBtn(true));
+
+      const backBody = document.createElement('div');
+      backBody.className = 'mt-3';
+
       const frEl = document.createElement('p');
-      frEl.className = 'v-fr hidden font-semibold text-sm sm:text-base text-de-gold-light';
+      frEl.className = 'v-fr font-semibold text-base text-de-cream leading-snug';
       frEl.textContent = v.fr;
 
-      body.append(deEl, frEl);
+      const deReminder = document.createElement('p');
+      deReminder.className = 'text-xs text-stone-300 mt-1';
+      deReminder.textContent = v.de;
 
-      const hint = document.createElement('span');
-      hint.className = 'text-xs text-stone-500 mt-2 uppercase tracking-wider';
-      hint.textContent = 'Cliquer pour retourner';
+      backBody.append(frEl, deReminder);
 
-      card.addEventListener('click', () => {
-        card.classList.toggle('bg-de-black');
-        card.classList.toggle('text-de-cream');
-        card.classList.toggle('border-de-black');
-        frEl.classList.toggle('hidden');
-        deEl.classList.toggle('hidden');
+      const backHint = document.createElement('span');
+      backHint.className = 'text-xs text-stone-300 mt-3 uppercase tracking-wider';
+      backHint.textContent = 'Cliquer pour revenir';
+
+      back.append(backHeader, backBody, backHint);
+
+      const toggleFlip = (): void => {
+        const flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', String(flipped));
+      };
+
+      card.addEventListener('click', toggleFlip);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
       });
 
-      card.append(header, body, hint);
+      inner.append(front, back);
+      card.append(inner);
       grid.appendChild(card);
     });
   }
