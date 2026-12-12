@@ -37,10 +37,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="w-1/3 bg-de-gold"></div>
     </div>
 
-    <!-- Arrière-plan desktop : drapeau allemand en léger dégradé animé (2/3 supérieurs) -->
-    <div class="de-flag-bg hidden lg:block fixed inset-x-0 top-0 h-[66.666vh] pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-      <div class="de-flag-wave"></div>
-      <div class="de-flag-sheen"></div>
+    <!-- Arrière-plan image fixe plein écran (desktop uniquement) -->
+    <div class="hidden lg:block fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <img
+        src={`${base}/background.webp`}
+        alt=""
+        class="w-full h-full object-cover object-center"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-de-cream/25"></div>
     </div>
 
     <slot />
